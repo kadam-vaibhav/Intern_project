@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jobs</title>
+<style>
+body {
+    font-family: Arial;
+    background: #fafafa;
+}
+.container {
+    width: 700px;
+    margin: auto;
+}
+.job {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-left: 5px solid #007bff;
+}
+button {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+}
+</style>
+
+<script>
+function confirmApply() {
+    return confirm("Do you want to apply for this job?");
+}
+</script>
+</head>
+<body>
+
+<div class="container">
+<h2>Recommended Jobs</h2>
+
+{% for job in recommended_jobs %}
+<div class="job">
+<b>{{ job.title }}</b><br>
+Skills: {{ job.skills_required }}<br><br>
+<a href="/student/apply/{{ job.id }}/" onclick="return confirmApply()">
+<button>Apply</button>
+</a>
+</div>
+{% empty %}
+<p>No recommendations found.</p>
+{% endfor %}
+
+<hr>
+
+<h2>All Jobs</h2>
+{% for job in jobs %}
+<div class="job">
+<b>{{ job.title }}</b><br>
+Skills: {{ job.skills_required }}<br><br>
+<a href="/student/apply/{{ job.id }}/" onclick="return confirmApply()">
+<button>Apply</button>
+</a>
+</div>
+{% endfor %}
+</div>
+
+</body>
+</html>
